@@ -14,7 +14,8 @@ const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
 
-
+const sipsCtrl = require('./controllers/sips')
+const comments = require('./controllers/comments')
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
 
@@ -41,6 +42,7 @@ app.use(session({
 app.use(passUserToView)
 
 // ---------------- ROUTES ------------------- //
+//Auth and Home
 app.get('/', authCtrl.home)
 app.get('/auth/signup', authCtrl.showSignUpForm)
 app.post('/auth/signup', authCtrl.signUp)
@@ -49,6 +51,10 @@ app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
+
+app.get('/*splat',(req, res) => {
+  res.render('error.ejs', {message: '404 Page Not Found'})
+})
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"
