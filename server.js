@@ -49,9 +49,24 @@ app.post('/auth/signup', authCtrl.signUp)
 app.get('/auth/signin', authCtrl.showSignInForm)
 app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
-app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 
+//Sip
+app.get('/sips', sipsCtrl.index)
+app.get('/sips/new', isSignedIn, sipsCtrl.showNewForm)
+app.post('/sips', isSignedIn, sipsCtrl.create)
+app.get('/sips/:sipId', sipsCtrl.show)
+app.get('/sips/:sipId/edit', isSignedIn, sipsCtrl.edit)
+app.put('/sips/:sipId', isSignedIn, sipsCtrl.update)
+app.delete('/sips/:sipId', isSignedIn, sipsCtrl.deleteSip)
+app.get('/wishlist', isSignedIn, sipsCtrl.wishlist)
+app.get('/mySips', isSignedIn, sipsCtrl.mySips)
+app.post('/sips/:sipId/wishlist', isSignedIn, sipsCtrl.addToWishlist)
+app.delete('/sips/:sipId/wishlist', isSignedIn, sipsCtrl.removeFromWishlist)
+
+//
+
+//Splat
 app.get('/*splat',(req, res) => {
   res.render('error.ejs', {message: '404 Page Not Found'})
 })

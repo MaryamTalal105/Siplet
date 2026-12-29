@@ -71,9 +71,7 @@ const signOut = (req, res) => {
 }
 
 
-const showDashboard = (req, res) => {
-    res.render('dashboard.ejs')
-}
+
 
 module.exports = {
     home,
@@ -81,6 +79,5 @@ module.exports = {
     signUp,
     showSignInForm,
     signIn,
-    signOut,
-    showDashboard
+    signOut
 }
