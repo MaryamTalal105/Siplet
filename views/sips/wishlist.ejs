@@ -1,0 +1,25 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>My Wishlist</h1>
+        <p>you</p>
+        <% if (sips.length === 0) { %>
+            <p>No sips yet. Be the first to share one!</p>
+        <% } %>
+
+        <div class="sips">
+            <% sips.forEach((sip) => { %>
+                <article class="sip-card">
+                    <img src="<%= sip.image %>" alt="<%= sip.drinkName %>">
+                    <h2><%= sip.drinkName %></h2>
+                    <p><%= sip.cafeName %></p>
+                    <p><%= '⭐'.repeat(sip.rating) %></p>
+                    <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(sip.price) %></p>
+                    <a href="/sips/<%= sip._id %>" class="button">View Sip</a>
+                </article>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>

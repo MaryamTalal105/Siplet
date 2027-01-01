@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>Edit your Sip</h1>
+        <p>Want to change something? Update your coffee experience!</p>
+            <form action="/sips/<%= sip._id %>?_method=PUT" method="POST">
+            <label for="drinkName">Drink name</label>
+            <input type="text" name="drinkName" value="<%= sip.drinkName %>" required>
+
+            <label for="cafeName">Cafe name</label>
+            <input type="text" name="cafeName" value="<%= sip.cafeName %>" required>
+
+            <label for="price">Price (BHD)</label>
+            <input type="number" name="price" min="0" value="<%= sip.price %>" step="0.001">
+            
+            <label for="rating">Rate your experience:</label>
+            <select name="rating" id="rating">
+                <option value="1" <% if (sip.rating === 1) { %>selected<% } %>>⭐</option>
+                <option value="2" <% if (sip.rating === 2) { %>selected<% } %>>⭐⭐</option>
+                <option value="3" <% if (sip.rating === 3) { %>selected<% } %>>⭐⭐⭐</option>
+                <option value="4" <% if (sip.rating === 4) { %>selected<% } %>>⭐⭐⭐⭐</option>
+                <option value="5" <% if (sip.rating === 5) { %>selected<% } %>>⭐⭐⭐⭐⭐</option>
+
+            </select>
+            
+            <label for="note">Note</label>
+            <textarea name="note" id="note" maxlength="100" required><%= sip.note %></textarea>
+
+            <label for="image">Photo (Optional)</label>
+            <input type="text" name="image" placeholder="Paste an image URL" value="<%= sip.image %>">
+            
+            <button type="submit">Update Sip</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -112,15 +112,12 @@ const removeFromWishlist = async (req, res) => {
 
 const mySips = async (req, res) => {
     const foundSips = await Sip.find({owner: req.session.user._id})
-    res.render('sips/mySips.ejs' , { sips: foundSips})
+     const wishlistSips = await Sip.find({wishlistedBy: req.session.user._id})
+    res.render('sips/mySips.ejs' , { sips: foundSips, wishlist: wishlistSips})
 }
 
 
-const wishlist = async (req,res) => {
-    const foundSips = await Sip.find({wishlistedBy: req.session.user._id})
-    
-    res.render('sips/wishlist.ejs',{ sips : foundSips})
-}
+
 
 module.exports = {
     index,
@@ -132,6 +129,5 @@ module.exports = {
     deleteSip,
     addToWishlist,
     removeFromWishlist,
-    mySips,
-    wishlist
+    mySips
 }

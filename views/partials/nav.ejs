@@ -1,18 +1,19 @@
 <nav>
-    <a class="brand" href="/">Open House</a>
+    <a class="brand" href="/">Siplet</a>
     
     <div class="nav-links">
-        <a href="/listings">Listings</a>
+        <a href="/sips">Feed</a>
         <% if (user) { %>
-        <a href="/listings/new">Add Listing</a>
-        <a href="/dashboard">View dashboard</a>
-        <form action="/auth/sign-out?_method=DELETE" method="POST">
+        <a href="/mySips">My Sips</a>
+        <a href="/sips/new">Share a Sip</a>
+        <form action="/auth/signout?_method=DELETE" method="POST">
             <button type="submit">Sign Out</button>
         </form>
     <% } else { %>
-        <a href="/auth/sign-up">Sign Up</a>
-        <a href="/auth/sign-in">Sign In</a>
-        <a 
+        <a href="/auth/signup">Sign Up</a>
+        <a href="/auth/signin">Sign In</a>
+
+
     <% } %>
     </div>
 </nav>

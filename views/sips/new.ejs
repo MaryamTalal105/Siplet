@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>Share a sip</h1>
+        <p>Found a sip worth remembering? Tell us all about it!</p>
+        <form action="/sips" method="POST">
+            <label for="drinkName">Drink name</label>
+            <input type="text" name="drinkName" placeholder="e.g. Iced latte" required>
+
+            <label for="cafeName">Cafe name</label>
+            <input type="text" name="cafeName" placeholder="Where did you have it?" required>
+
+            <label for="price">Price (BHD)</label>
+            <input type="number" name="price" min="0" placeholder="0.000" step="0.001">
+            
+            <label for="rating">Rate your experience:</label>
+            <select name="rating" id="rating">
+                <option value="1">⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+
+            </select>
+            
+            <label for="note">Note</label>
+            <textarea name="note" id="note" maxlength="100" required placeholder="How was it?"></textarea>
+
+            <label for="image">Photo (Optional)</label>
+            <input type="text" name="image" placeholder="Paste an image URL">
+            
+            <button type="submit">Share</button>
+        </form>
+    </main>
+</body>
+</html>

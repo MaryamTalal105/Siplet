@@ -1,0 +1,66 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+                    <img src="<%= sip.image %>" alt="<%= sip.drinkName %>" class="sip-image">
+                    <h2><%= sip.drinkName %></h2>
+                    <p><%= '⭐'.repeat(sip.rating) %></p>
+                    <p><%= sip.cafeName %></p>
+                    <p><%= sip.note %></p>
+                    <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(sip.price) %></p>
+                    <p>Shared by: <%= sip.owner.username %> </p>
+                    <% if (user && sip.owner._id.equals(user._id)) { %>
+                    <div class="actions">
+                        <a href="/sips/<%= sip._id %>/edit" class="button">Edit</a>
+
+                        <form action="/sips/<%= sip._id %>?_method=DELETE" method="POST">
+                            <button type="submit" class="delete-button">Delete</button>
+                        </form>
+                    </div>
+                    <% } %>
+       
+
+                    <% if (user) { %>
+                      <% if (userHasWishlisted) { %>
+                      <form action="/sips/<%= sip._id %>/wishlist?_method=DELETE" method="POST">
+                      <button type="submit">Remove from Wishlist</button>
+                      </form>
+                        <% } else { %>
+                        <form action="/sips/<%= sip._id %>/wishlist" method="POST">
+                        <button type="submit">Add to Wishlist</button>
+                        </form>
+                        <% } %>
+                        <% } else { %>
+                        <p><a href="/auth/signin">Sign in</a> to add this sip to your Wishlist.</p>
+                        <% } %>
+
+                        <section class="comments">
+                            <h3>Community Comments</h3>
+                            <% if (sip.comments.length === 0) { %>
+                                <p>No comments yet. Be the first to share your thoughts!</p>
+                           <% } %>
+                           <% sip.comments.forEach((comment) => { %>
+                            <article class="comment">
+                                <p><%= comment.text %></p>
+                                <% if (comment.author) { %>
+                                    <p>Commented by <%= comment.author.username %></p>
+                               <% } else { %>
+                                <p>Commented by a former user</p>
+                               <% } %>
+                            </article>
+                           <% }) %>
+                            <% if (user) { %>
+                                <form action="/sips/<%= sip._id %>/comments" method="POST">
+                                    <label for="text">Leave a comment</label>
+                                    <textarea id="text" name="text" rows="3" required></textarea>
+                                    <button type="submit">Post Comment</button>
+                                </form>
+                            <% } else { %>
+                                <p><a href="/auth/signin">Sign in</a> to leave a comment.</p>
+                            <% } %>
+                        </section>
+            
+                <!-- </article> -->
+    </main>
+</body>
+</html>
