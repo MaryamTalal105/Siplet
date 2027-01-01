@@ -1,0 +1,17 @@
+<%- include('./partials/head') %>
+<body>
+    <%- include('./partials/nav') %>
+    <% if (user) { %>
+        <h1>Welcome Back, <%= user.username %></h1>
+        <p>Discover coffee favourites and share your experiences.</p>
+        <a href="/sips" class="button">Explore the Community</a>
+        <a href="/sips/new" class="button">Share a Sip</a>
+    <% } else { %>
+        <h1>Welcome to Siplet</h1>
+        <p>Discover coffee favourites and share your experiences.</p>
+        <a href="/auth/signup" class="button">Join the Community</a>
+        <a href="/sips" class="button">Explore Sips</a>
+    <% } %>
+
+</body>
+</html>
