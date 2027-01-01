@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<body> 
+<%- include('../partials/nav') %>
+    <main>
+    <h1><%= user.username %>'s Sips</h1>
+    <p>Your personal collection of coffee experiences.</p>
+    <h2>My Shared Sips</h2>
+<% if (sips.length === 0) { %>
+    <p>You haven't shared any sips yet.</p>
+    <a href="/sips/new">Share your first sip</a>
+<% } %>
+<div class="sips">
+            <% sips.forEach((sip) => { %>
+                <article class="sip-card">
+                    <img src="<%= sip.image %>" alt="<%= sip.drinkName %>">
+                    <h2><%= sip.drinkName %></h2>
+                    <p><%= sip.cafeName %></p>
+                    <p><%= '⭐'.repeat(sip.rating) %></p>
+                    <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(sip.price) %></p>
+                    <a href="/sips/<%= sip._id %>" class="button">View Sip</a>
+                </article>
+            <% }) %>
+        </div>
+        <h2>My Wishlist</h2>
+        <p>Coffee drinks you'd love to try!</p>
+        <% if (wishlist.length === 0) { %>
+        <p>Your wishlist is empty.</p>
+        <a href="/sips">Explore the community</a>
+        <% } %>
+        <div class="sips">
+            <% wishlist.forEach((sip) => { %>
+                <article class="sip-card">
+                    <img src="<%= sip.image %>" alt="<%= sip.drinkName %>">
+                    <h2><%= sip.drinkName %></h2>
+                    <p><%= sip.cafeName %></p>
+                    <p><%= '⭐'.repeat(sip.rating) %></p>
+                    <a href="/sips/<%= sip._id %>" class="button">View Sip</a>
+                </article>
+            <% }) %>
+        </div>
+
+
+    <p><a href="/">Return home</a></p>
+    </main>
+</body>
+</html>
