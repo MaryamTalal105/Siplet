@@ -15,7 +15,7 @@ const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
 
 const sipsCtrl = require('./controllers/sips')
-const comments = require('./controllers/comments')
+const commentsCtrl = require('./controllers/comments')
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
 
@@ -63,8 +63,8 @@ app.get('/mySips', isSignedIn, sipsCtrl.mySips)
 app.post('/sips/:sipId/wishlist', isSignedIn, sipsCtrl.addToWishlist)
 app.delete('/sips/:sipId/wishlist', isSignedIn, sipsCtrl.removeFromWishlist)
 
-//
-
+//Comment
+app.post('/sips/:sipId/comments', isSignedIn, commentsCtrl.create)
 //Splat
 app.get('/*splat',(req, res) => {
   res.render('error.ejs', {message: '404 Page Not Found'})
